@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عرض منتجات OralB الخاص بالموظفين</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 25px;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 25px;
+    }
+
+    h1, h2, h3 {
+      text-align: center;
+      color: #222;
+    }
+
+    .main-title {
+      color: #0753a9;
+      font-size: 30px;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .login-box {
+      background: #0753a9;
+    }
+
+    .login-box h2 {
+      color: white;
+    }
+
+    .login-box input {
+      background: white;
+    }
+
+    .login-box .message {
+      color: white;
+    }
+
+    .logo-box {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .login-logo {
+      width: 170px;
+      max-width: 75%;
+      height: auto;
+      object-fit: contain;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #1e88e5;
+      color: white;
+      border: none;
+      padding: 14px 25px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #1565c0;
+    }
+
+    .next-btn {
+      background: #edc500;
+      color: #0753a9;
+      font-weight: bold;
+    }
+
+    .next-btn:hover {
+      background: #d9b400;
+    }
+
+    .review-btn {
+      background: #0753a9;
+      color: white;
+      font-weight: bold;
+    }
+
+    .review-btn:hover {
+      background: #064488;
+    }
+
+    .secondary-btn {
+      background: #777;
+    }
+
+    .secondary-btn:hover {
+      background: #555;
+    }
+
+    .confirm-btn {
+      background: #0b8f3a;
+    }
+
+    .confirm-btn:hover {
+      background: #08712f;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .store-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .section-title {
+      grid-column: 1 / -1;
+      background: #0753a9;
+      color: white;
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      margin: 5px 0;
+      font-size: 20px;
+    }
+
+    .section-title.refill-title {
+      background: #edc500;
+      color: #0753a9;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      border: 2px solid #eee;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .group-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #0753a9;
+      color: white;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    .group-badge.refill {
+      background: #edc500;
+      color: #0753a9;
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .card h3 {
+      margin: 12px 0 8px;
+      color: #333;
+      min-height: 44px;
+      line-height: 1.4;
+    }
+
+    .product-desc {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 88px;
+      margin: 5px 0 10px;
+      text-align: center;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      gap: 8px;
+    }
+
+    .model-line {
+      align-items: center;
+    }
+
+    .model-code {
+      direction: ltr;
+      unicode-bidi: embed;
+      display: inline-block;
+      background: #eef5ff;
+      color: #0753a9;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 13px;
+      max-width: 120px;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    .original-price {
+      color: #888;
+      text-decoration: line-through;
+      font-weight: bold;
+    }
+
+    .employee-price {
+      color: #0b8f3a;
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    .discount {
+      color: #d35400;
+      font-weight: bold;
+    }
+
+    .product-link {
+      display: block;
+      text-decoration: none;
+      color: #0753a9;
+      font-weight: bold;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+
+    .qty-label {
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+      margin-top: auto;
+      display: block;
+      text-align: right;
+    }
+
+    .cart {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+      font-size: 15px;
+      gap: 10px;
+    }
+
+    .cart-row span:first-child {
+      text-align: right;
+    }
+
+    .cart-summary-box {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .cart-summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid #e6e6e6;
+      font-weight: bold;
+    }
+
+    .cart-summary-line:last-child {
+      border-bottom: none;
+    }
+
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .pay-total {
+      background: #e8f5e9;
+      color: #0b8f3a;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .message {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .error {
+      color: #d32f2f;
+    }
+
+    .success {
+      color: #0b8f3a;
+    }
+
+    .review-card {
+      background: #f8fafc;
+      border: 1px solid #e0e0e0;
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #e6e6e6;
+      padding: 10px 0;
+      font-size: 16px;
+      gap: 15px;
+    }
+
+    .review-row:last-child {
+      border-bottom: none;
+    }
+
+    .review-limits {
+      background: #fff8d6;
+      border: 2px solid #edc500;
+      color: #0753a9;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      line-height: 1.7;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      background: white;
+      margin-top: 15px;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    th {
+      background: #1e88e5;
+      color: white;
+      padding: 12px;
+      font-size: 15px;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .thank-you {
+      text-align: center;
+      padding: 45px 25px;
+    }
+
+    .thank-icon {
+      font-size: 60px;
+      margin-bottom: 10px;
+    }
+
+    .thank-you p {
+      font-size: 18px;
+      color: #555;
+    }
+
+    .review-branded {
+      border-top: 8px solid #0753a9;
+    }
+
+    .review-branded h2 {
+      color: #0753a9;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .review-branded h3 {
+      color: #0753a9;
+    }
+
+    .review-branded .review-card {
+      background: linear-gradient(135deg, #0753a9, #0b63c7);
+      color: white;
+      border: none;
+    }
+
+    .review-branded .review-row {
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .review-branded .review-row strong {
+      color: #edc500;
+    }
+
+    .review-branded th {
+      background: #0753a9;
+    }
+
+    .review-branded .pay-total {
+      background: #0753a9;
+      color: white;
+      border: 3px solid #edc500;
+    }
+
+    .review-branded .confirm-btn {
+      background: #edc500;
+      color: #0753a9;
+      font-weight: bold;
+    }
+
+    .review-branded .confirm-btn:hover {
+      background: #d9b400;
+    }
+
+    .thank-branded {
+      background: linear-gradient(135deg, #0753a9, #0b63c7);
+      color: white;
+      border-radius: 22px;
+      border-top: 8px solid #edc500;
+    }
+
+    .thank-branded h1,
+    .thank-branded h2 {
+      color: white;
+    }
+
+    .thank-branded p {
+      color: #f3f6fb;
+    }
+
+    .thank-branded .thank-icon {
+      background: #edc500;
+      color: #0753a9;
+      width: 85px;
+      height: 85px;
+      line-height: 85px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      font-size: 46px;
+    }
+
+    .thank-branded button {
+      background: #edc500;
+      color: #0753a9;
+      font-weight: bold;
+    }
+
+    .thank-branded button:hover {
+      background: #d9b400;
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+      }
+
+      .box {
+        padding: 18px;
+        border-radius: 16px;
+        margin-bottom: 18px;
+      }
+
+      .main-title {
+        font-size: 22px;
+        line-height: 1.5;
+        margin-bottom: 18px;
+      }
+
+      .login-logo {
+        width: 135px;
+      }
+
+      input {
+        font-size: 16px;
+        padding: 13px;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 13px;
+      }
+
+      .store-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+
+      .card {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      .card img {
+        height: 180px;
+        object-fit: contain;
+      }
+
+      .card h3 {
+        font-size: 18px;
+        min-height: auto;
+      }
+
+      .product-desc {
+        min-height: auto;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .price-line {
+        font-size: 14px;
+        padding: 10px;
+      }
+
+      .model-code {
+        max-width: 160px;
+        font-size: 13px;
+      }
+
+      .employee-price {
+        font-size: 24px;
+      }
+
+      .cart {
+        position: static;
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .cart-row {
+        font-size: 14px;
+        align-items: center;
+      }
+
+      .pay-total {
+        font-size: 18px;
+        padding: 12px;
+      }
+
+      .review-branded h2 {
+        font-size: 22px;
+        line-height: 1.5;
+      }
+
+      .review-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        font-size: 15px;
+      }
+
+      table {
+        min-width: 760px;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 9px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .main-title {
+        font-size: 20px;
+      }
+
+      .box {
+        padding: 15px;
+      }
+
+      .card img {
+        height: 160px;
+      }
+
+      .employee-price {
+        font-size: 22px;
+      }
+
+      .price-line {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+      }
+
+      .model-code {
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .cart-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .cart-summary-line {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .pay-total {
+        font-size: 17px;
+      }
+
+      table {
+        min-width: 720px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1 class="main-title">عرض منتجات OralB الخاص بالموظفين</h1>
+  <!-- بيانات الموظف مخفية لأن هذه النسخة تبدأ بعد تسجيل الدخول -->
+  <input type="hidden" id="employeeName" value="موظف">
+  <input type="hidden" id="employeeID" value="بعد تسجيل الدخول">
+  <input type="hidden" id="employeePhone" value="">
+
+  <div id="store">
+    <div class="box">
+      <h2>اختر المنتجات</h2>
+      <p style="text-align:center; color:#666; line-height:1.8;">نسخة GitHub Pages: الطلبات تُحفظ مؤقتاً داخل متصفح المستخدم فقط.</p>
+      <p style="text-align:center; line-height:1.8;">
+        يمكنك اختيار حتى <strong>5 قطع</strong> من الفرش الكهربائية،
+        وحتى <strong>3 قطع</strong> من رؤوس الفرش.
+      </p>
+    </div>
+
+    <div class="store-layout">
+      <div class="products" id="productsContainer"></div>
+
+      <div class="cart">
+        <h2>السلة</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-summary-box">
+          <div class="cart-summary-line">
+            <span>الفرش الكهربائية</span>
+            <span><span id="brushesQty">0</span> / 5</span>
+          </div>
+
+          <div class="cart-summary-line">
+            <span>رؤوس الفرش</span>
+            <span><span id="refillsQty">0</span> / 3</span>
+          </div>
+
+          <div class="cart-summary-line">
+            <span>المجموع الكلي</span>
+            <span><span id="totalQty">0</span> / 8</span>
+          </div>
+        </div>
+
+        <div class="pay-total">
+          المجموع للدفع: <span id="cartTotalAmount">0</span> شيكل
+        </div>
+
+        <button type="button" class="review-btn" onclick="reviewOrder()">مراجعة الطلب</button>
+        <button type="button" class="secondary-btn" onclick="downloadSavedOrders()">تحميل الطلبات المحفوظة CSV</button>
+
+        <div id="submitMessage" class="message"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="reviewPage" class="hidden box review-branded">
+    <h2>مراجعة الطلب قبل التأكيد</h2>
+
+    <div class="review-card">
+      <div class="review-row">
+        <strong>اسم الموظف:</strong>
+        <span id="reviewName"></span>
+      </div>
+
+      <div class="review-row">
+        <strong>رقم الهوية:</strong>
+        <span id="reviewID"></span>
+      </div>
+
+      <div class="review-row">
+        <strong>رقم الهاتف:</strong>
+        <span id="reviewPhone"></span>
+      </div>
+    </div>
+
+    <div class="review-limits">
+      الفرش الكهربائية: <span id="reviewBrushesQty">0</span> / 5
+      <br>
+      رؤوس الفرش: <span id="reviewRefillsQty">0</span> / 3
+    </div>
+
+    <h3>ملخص الطلب</h3>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>المنتج</th>
+            <th>النوع</th>
+            <th>الموديل</th>
+            <th>الكمية</th>
+            <th>السعر الأصلي</th>
+            <th>سعر الموظف</th>
+            <th>مقدار الخصم</th>
+            <th>السعر</th>
+          </tr>
+        </thead>
+        <tbody id="reviewProducts"></tbody>
+      </table>
+    </div>
+
+    <div class="total">
+      مجموع الكميات: <span id="reviewTotal">0</span> / 8
+    </div>
+
+    <div class="pay-total">
+      المجموع كمبلغ للدفع: <span id="reviewTotalAmount">0</span> شيكل
+    </div>
+
+    <button type="button" class="confirm-btn" onclick="confirmOrder()">تأكيد الإرسال</button>
+    <button type="button" class="secondary-btn" onclick="backToStore()">العودة لتعديل الطلب</button>
+
+    <div id="reviewMessage" class="message"></div>
+  </div>
+
+  <div id="thankYou" class="hidden box thank-you thank-branded">
+    <div class="thank-icon">✓</div>
+    <h1>شكراً لك</h1>
+    <h2 id="thankName">تم استلام طلبك بنجاح</h2>
+    <p>سيتم مراجعة الطلب والتواصل معك قريباً.</p>
+    <button type="button" onclick="startNewOrder()">تقديم طلب جديد</button>
+  </div>
+
+</div>
+
+<script>
+  let reviewedOrder = null;
+
+  const productsData = [
+    {
+      sap: '104-844-1974-0001',
+      group: 'brush',
+      model: 'D103.413.3',
+      name: 'Oral-B Vitality Pro - أسود',
+      originalPrice: 145,
+      employeePrice: 86,
+      link: 'https://sbitany.com/index.php?route=product/product&product_id=50028',
+      image: 'https://lh3.googleusercontent.com/d/18It05C0lqK6rT1kwvL9m75cfRXLAxEAN',
+      desc: 'فرشاة كهربائية قابلة للشحن للتنظيف اليومي، مع مؤقت دقيقتين وتنبيه كل 30 ثانية وثلاثة أوضاع تنظيف.'
+    },
+    {
+      sap: '104-844-1974-0002',
+      group: 'brush',
+      model: 'IOS2.1D9.0',
+      name: 'Oral-B iO Series 2 - أسود',
+      originalPrice: 279,
+      employeePrice: 169,
+      link: 'https://sbitany.com/index.php?route=product/product&product_id=50029',
+      image: 'https://lh3.googleusercontent.com/d/1xbAgGJjGL_VpvFxt7TVoyVaeEiKooc81',
+      desc: 'فرشاة iO بتشغيل هادئ وزر واحد، مع مستشعر ضغط وثلاثة أوضاع تنظيف.'
+    },
+    {
+      sap: '104-844-1974-0003',
+      group: 'brush',
+      model: 'iOG5.1B6.2DK',
+      name: 'Oral-B iO Series 5 - أسود',
+      originalPrice: 549,
+      employeePrice: 367,
+      link: 'https://sbitany.com/index.php?route=product/product&product_id=50030',
+      image: 'https://lh3.googleusercontent.com/d/1oTq8mebEaTi2ua7NFoW82chQrVgR4nkR',
+      desc: 'فرشاة متقدمة من سلسلة iO، بخمسة أوضاع تنظيف ذكية ومستشعر ضغط ذكي.'
+    },
+    {
+      sap: '104-844-1974-0004',
+      group: 'brush',
+      model: 'D103.413.2K/F',
+      name: 'Oral-B Vitality Pro Frozen للأطفال',
+      originalPrice: 149,
+      employeePrice: 86,
+      link: 'https://sbitany.com/index.php?route=product/product&product_id=50031',
+      image: 'https://lh3.googleusercontent.com/d/1w-U98ZN_e_BnYTAXcEF6CMHx9c5Wbtgu',
+      desc: 'فرشاة كهربائية للأطفال بتصميم Frozen، مناسبة للأفواه الصغيرة وتنظيف ممتع للأطفال.'
+    },
+    {
+      sap: '104-844-1974-0005',
+      group: 'brush',
+      model: 'D103.413.2K/S',
+      name: 'Oral-B Vitality Pro Spider-Man للأطفال',
+      originalPrice: 149,
+      employeePrice: 86,
+      link: 'https://sbitany.com/index.php?route=product/product&product_id=50032',
+      image: 'https://lh3.googleusercontent.com/d/1aYJ747hTL2UUlttVJOAlmrAoHF-XDkSf',
+      desc: 'فرشاة كهربائية للأطفال بتصميم Spider-Man، بشعيرات ناعمة ووضع تنظيف حساس.'
+    },
+
+    {
+      sap: '104-844-8130-0001',
+      group: 'refill',
+      model: 'EB10K/F',
+      name: 'Oral-B رؤوس فرشاة Frozen للأطفال - عبوة 4 قطع',
+      originalPrice: 115,
+      employeePrice: 68,
+      link: 'https://sbitany.com/index.php?route=product/product&product_id=50033',
+      image: 'https://sbitany.com/image/cache/catalog/104-844-8130-0001-2026011185456-460x460.jpg',
+      desc: 'رؤوس فرشاة بديلة للأطفال بتصميم Frozen، مناسبة لفرش Oral-B Kids القابلة للشحن.'
+    },
+    {
+      sap: '104-844-8130-0002',
+      group: 'refill',
+      model: 'EB10S/S',
+      name: 'Oral-B رؤوس فرشاة Spider-Man للأطفال - عبوة 4 قطع',
+      originalPrice: 115,
+      employeePrice: 68,
+      link: 'https://sbitany.com/index.php?route=product/product&product_id=50034',
+      image: 'https://sbitany.com/image/cache/catalog/104-844-8130-0002-2026011185456-460x460.jpg',
+      desc: 'رؤوس فرشاة بديلة للأطفال بتصميم Spider-Man، مناسبة لفرش Oral-B Kids القابلة للشحن.'
+    },
+    {
+      sap: '104-844-8130-0003',
+      group: 'refill',
+      model: 'CBF-4',
+      name: 'Oral-B رؤوس فرشاة Ultimate Clean - عبوة 4 قطع',
+      originalPrice: 149,
+      employeePrice: 94,
+      link: 'https://sbitany.com/index.php?route=product/product&product_id=50035',
+      image: 'https://sbitany.com/image/cache/catalog/104-844-8130-0003-2026011185456-460x460.jpg',
+      desc: 'رؤوس فرشاة بديلة Ultimate Clean، مصممة لتنظيف فعّال ومتوافقة مع فرش Oral-B iO فقط.'
+    },
+    {
+      sap: '104-844-8130-0004',
+      group: 'refill',
+      model: 'SWF-4',
+      name: 'Oral-B رؤوس فرشاة Sensitive - عبوة 4 قطع',
+      originalPrice: 149,
+      employeePrice: 94,
+      link: 'https://sbitany.com/index.php?route=product/product&product_id=50036',
+      image: 'https://sbitany.com/image/cache/catalog/104-844-8130-0004-2026011185456-460x460.jpg',
+      desc: 'رؤوس فرشاة بديلة Sensitive، مناسبة للتنظيف اللطيف ومتوافقة مع فرش Oral-B iO فقط.'
+    },
+    {
+      sap: '104-844-8130-0005',
+      group: 'refill',
+      model: 'EB50RX',
+      name: 'Oral-B رؤوس فرشاة CrossAction - عبوة 4 قطع',
+      originalPrice: 115,
+      employeePrice: 68,
+      link: 'https://sbitany.com/index.php?route=product/product&product_id=50037',
+      image: 'https://sbitany.com/image/cache/catalog/104-844-8130-0005-2026011185456-460x460.jpg',
+      desc: 'رؤوس فرشاة بديلة CrossAction، بشعيرات مائلة لتنظيف شامل وإزالة البلاك بفعالية.'
+    }
+  ];
+
+  function getGroupLabel(group) {
+    return group === 'brush' ? 'فرشاة كهربائية' : 'رؤوس فرش';
+  }
+
+  function renderProducts() {
+    const productsContainer = document.getElementById('productsContainer');
+    const cartItems = document.getElementById('cartItems');
+
+    let productsHTML = '';
+    let cartHTML = '';
+
+    productsHTML += `<div class="section-title">الفرش الكهربائية - الحد الأقصى 5 قطع</div>`;
+
+    productsData.forEach(function(product, index) {
+      if (product.group === 'brush') {
+        productsHTML += createProductCard(product, index);
+      }
+    });
+
+    productsHTML += `<div class="section-title refill-title">رؤوس الفرش - الحد الأقصى 3 قطع</div>`;
+
+    productsData.forEach(function(product, index) {
+      if (product.group === 'refill') {
+        productsHTML += createProductCard(product, index);
+      }
+    });
+
+    productsData.forEach(function(product, index) {
+      cartHTML += `
+        <div class="cart-row">
+          <span>${product.name}</span>
+          <span id="cart_${index}">0</span>
+        </div>
+      `;
+    });
+
+    productsContainer.innerHTML = productsHTML;
+    cartItems.innerHTML = cartHTML;
+  }
+
+  function createProductCard(product, index) {
+    const badgeClass = product.group === 'refill' ? 'group-badge refill' : 'group-badge';
+
+    return `
+      <div class="card">
+        <div class="${badgeClass}">${getGroupLabel(product.group)}</div>
+
+        <img src="${product.image}" alt="${product.name}">
+
+        <h3>${product.name}</h3>
+
+        <p class="product-desc">${product.desc}</p>
+
+        <div class="price-line model-line">
+          <span>الموديل</span>
+          <span class="model-code">${product.model}</span>
+        </div>
+
+        <div class="price-line">
+          <span>السعر الأصلي</span>
+          <span class="original-price">${product.originalPrice} شيكل</span>
+        </div>
+
+        <div class="price-line">
+          <span>سعر الموظف</span>
+          <span class="employee-price">${product.employeePrice} شيكل</span>
+        </div>
+
+        <a class="product-link" href="${product.link}" target="_blank">عرض تفاصيل المنتج</a>
+
+        <label class="qty-label" for="product_${index}">الكمية</label>
+        <input type="number" min="0" max="5" value="0" id="product_${index}" oninput="updateCart()">
+      </div>
+    `;
+  }
+
+  function getQty(index) {
+    const input = document.getElementById('product_' + index);
+    let value = Number(input.value);
+
+    if (isNaN(value)) value = 0;
+    if (value < 0) value = 0;
+    if (value > 5) value = 5;
+
+    input.value = value;
+    return value;
+  }
+
+  function getSelectedItems() {
+    const items = [];
+
+    productsData.forEach(function(product, index) {
+      const qty = getQty(index);
+
+      if (qty > 0) {
+        items.push({
+          sap: product.sap,
+          qty: qty
+        });
+      }
+    });
+
+    return items;
+  }
+
+  function calculateGroupQty(groupName) {
+    let total = 0;
+
+    productsData.forEach(function(product, index) {
+      if (product.group === groupName) {
+        total += getQty(index);
+      }
+    });
+
+    return total;
+  }
+
+  function calculateTotalQty() {
+    return calculateGroupQty('brush') + calculateGroupQty('refill');
+  }
+
+  function calculateTotalAmount() {
+    let totalAmount = 0;
+
+    productsData.forEach(function(product, index) {
+      totalAmount += getQty(index) * product.employeePrice;
+    });
+
+    return totalAmount;
+  }
+
+  function updateCart() {
+    let totalQty = 0;
+    let totalAmount = 0;
+
+    productsData.forEach(function(product, index) {
+      const qty = getQty(index);
+      totalQty += qty;
+      totalAmount += qty * product.employeePrice;
+
+      document.getElementById('cart_' + index).innerText = qty;
+    });
+
+    const brushesQty = calculateGroupQty('brush');
+    const refillsQty = calculateGroupQty('refill');
+
+    document.getElementById('brushesQty').innerText = brushesQty;
+    document.getElementById('refillsQty').innerText = refillsQty;
+    document.getElementById('totalQty').innerText = totalQty;
+    document.getElementById('cartTotalAmount').innerText = totalAmount;
+
+    const msg = document.getElementById('submitMessage');
+
+    if (brushesQty > 5) {
+      msg.innerHTML = 'مجموع الفرش الكهربائية يجب ألا يتجاوز 5 قطع.';
+      msg.className = 'message error';
+      return;
+    }
+
+    if (refillsQty > 3) {
+      msg.innerHTML = 'مجموع رؤوس الفرش يجب ألا يتجاوز 3 قطع.';
+      msg.className = 'message error';
+      return;
+    }
+
+    msg.innerHTML = '';
+  }
+
+  function checkEmployeeID() {
+    document.getElementById('store').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function reviewOrder() {
+    const name = document.getElementById('employeeName').value.trim();
+    const id = document.getElementById('employeeID').value.trim();
+    const phone = document.getElementById('employeePhone').value.trim();
+
+    const brushesQty = calculateGroupQty('brush');
+    const refillsQty = calculateGroupQty('refill');
+    const totalQty = calculateTotalQty();
+    const totalAmount = calculateTotalAmount();
+
+    const msg = document.getElementById('submitMessage');
+
+    if (totalQty === 0) {
+      msg.innerHTML = 'يرجى اختيار منتج واحد على الأقل.';
+      msg.className = 'message error';
+      return;
+    }
+
+    if (brushesQty > 5) {
+      msg.innerHTML = 'مجموع الفرش الكهربائية يجب ألا يتجاوز 5 قطع.';
+      msg.className = 'message error';
+      return;
+    }
+
+    if (refillsQty > 3) {
+      msg.innerHTML = 'مجموع رؤوس الفرش يجب ألا يتجاوز 3 قطع.';
+      msg.className = 'message error';
+      return;
+    }
+
+    reviewedOrder = {
+      name: name,
+      id: id,
+      phone: phone,
+      items: getSelectedItems()
+    };
+
+    document.getElementById('reviewName').innerText = name;
+    document.getElementById('reviewID').innerText = id;
+    document.getElementById('reviewPhone').innerText = phone;
+    document.getElementById('reviewBrushesQty').innerText = brushesQty;
+    document.getElementById('reviewRefillsQty').innerText = refillsQty;
+    document.getElementById('reviewTotal').innerText = totalQty;
+    document.getElementById('reviewTotalAmount').innerText = totalAmount;
+
+    let html = '';
+
+    productsData.forEach(function(product, index) {
+      const qty = getQty(index);
+
+      if (qty > 0) {
+        const lineTotal = qty * product.employeePrice;
+        const discount = product.originalPrice - product.employeePrice;
+
+        html += `
+          <tr>
+            <td>${product.name}</td>
+            <td>${getGroupLabel(product.group)}</td>
+            <td>${product.model}</td>
+            <td>${qty}</td>
+            <td>${product.originalPrice} شيكل</td>
+            <td>${product.employeePrice} شيكل</td>
+            <td>${discount} شيكل</td>
+            <td>${lineTotal} شيكل</td>
+          </tr>
+        `;
+      }
+    });
+
+    document.getElementById('reviewProducts').innerHTML = html;
+
+    document.getElementById('store').classList.add('hidden');
+    document.getElementById('reviewPage').classList.remove('hidden');
+    document.getElementById('reviewMessage').innerHTML = '';
+
+    window.scrollTo(0, 0);
+  }
+
+  function backToStore() {
+    document.getElementById('reviewPage').classList.add('hidden');
+    document.getElementById('store').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function confirmOrder() {
+    if (!reviewedOrder) {
+      document.getElementById('reviewMessage').innerHTML = 'حدث خطأ، يرجى العودة ومراجعة الطلب مرة أخرى.';
+      document.getElementById('reviewMessage').className = 'message error';
+      return;
+    }
+
+    const orderToSave = {
+      ...reviewedOrder,
+      createdAt: new Date().toISOString(),
+      totalQty: calculateTotalQty(),
+      totalAmount: calculateTotalAmount(),
+      itemsDetailed: productsData.map(function(product, index) {
+        const qty = getQty(index);
+        if (qty <= 0) return null;
+        return {
+          sap: product.sap,
+          name: product.name,
+          group: getGroupLabel(product.group),
+          model: product.model,
+          qty: qty,
+          originalPrice: product.originalPrice,
+          employeePrice: product.employeePrice,
+          lineTotal: qty * product.employeePrice
+        };
+      }).filter(Boolean)
+    };
+
+    const savedOrders = JSON.parse(localStorage.getItem('oralbEmployeeOrders') || '[]');
+    savedOrders.push(orderToSave);
+    localStorage.setItem('oralbEmployeeOrders', JSON.stringify(savedOrders));
+
+    document.getElementById('reviewPage').classList.add('hidden');
+    document.getElementById('thankName').innerText = 'شكراً، تم استلام طلبك بنجاح';
+    document.getElementById('thankYou').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function startNewOrder() {
+    reviewedOrder = null;
+
+    document.getElementById('thankYou').classList.add('hidden');
+    document.getElementById('reviewPage').classList.add('hidden');
+    document.getElementById('store').classList.add('hidden');
+    document.getElementById('store').classList.remove('hidden');
+
+    document.getElementById('employeeName').value = 'موظف';
+    document.getElementById('employeeID').value = 'بعد تسجيل الدخول';
+    document.getElementById('employeePhone').value = '';
+
+    productsData.forEach(function(product, index) {
+      document.getElementById('product_' + index).value = 0;
+    });
+
+    if (document.getElementById('idMessage')) document.getElementById('idMessage').innerHTML = '';
+    document.getElementById('submitMessage').innerHTML = '';
+    document.getElementById('reviewMessage').innerHTML = '';
+
+    document.getElementById('reviewName').innerText = '';
+    document.getElementById('reviewID').innerText = '';
+    document.getElementById('reviewPhone').innerText = '';
+    document.getElementById('reviewProducts').innerHTML = '';
+    document.getElementById('reviewBrushesQty').innerText = '0';
+    document.getElementById('reviewRefillsQty').innerText = '0';
+    document.getElementById('reviewTotal').innerText = '0';
+    document.getElementById('reviewTotalAmount').innerText = '0';
+    document.getElementById('thankName').innerText = 'تم استلام طلبك بنجاح';
+
+    updateCart();
+
+    window.scrollTo(0, 0);
+  }
+
+  function downloadSavedOrders() {
+    const orders = JSON.parse(localStorage.getItem('oralbEmployeeOrders') || '[]');
+    if (!orders.length) {
+      const msg = document.getElementById('submitMessage');
+      msg.innerHTML = 'لا توجد طلبات محفوظة على هذا المتصفح بعد.';
+      msg.className = 'message error';
+      return;
+    }
+
+    const rows = [['Date','Employee Name','Employee ID','Phone','Product','SAP','Model','Type','Qty','Employee Price','Line Total','Order Total']];
+    orders.forEach(function(order) {
+      order.itemsDetailed.forEach(function(item) {
+        rows.push([
+          order.createdAt,
+          order.name || '',
+          order.id || '',
+          order.phone || '',
+          item.name,
+          item.sap,
+          item.model,
+          item.group,
+          item.qty,
+          item.employeePrice,
+          item.lineTotal,
+          order.totalAmount
+        ]);
+      });
+    });
+
+    const csv = rows.map(function(row) {
+      return row.map(function(cell) {
+        return '"' + String(cell).replace(/"/g, '""') + '"';
+      }).join(',');
+    }).join('\n');
+
+    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'oralb_employee_orders.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  renderProducts();
+  updateCart();
+</script>
+
+</body>
+</html>
